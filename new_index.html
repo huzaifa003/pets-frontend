@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lahore Pet Stores Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background-color: #1d4ed8; /* blue-700 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <!-- Header -->
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Lahore Pet Stores Directory</h1>
+            <p class="mt-2 text-lg text-gray-600">Your guide to pet retail and services in Lahore.</p>
+        </header>
+
+        <!-- Filter Buttons -->
+        <div id="filter-container" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8 md:mb-12">
+            <button class="filter-btn active font-semibold py-2 px-5 rounded-full bg-white text-gray-700 border border-gray-200 hover:bg-gray-100" data-segment="all">All</button>
+            <button class="filter-btn font-semibold py-2 px-5 rounded-full bg-white text-gray-700 border border-gray-200 hover:bg-gray-100" data-segment="A">Vet & Retail Hubs</button>
+            <button class="filter-btn font-semibold py-2 px-5 rounded-full bg-white text-gray-700 border border-gray-200 hover:bg-gray-100" data-segment="B">Online Retailers</button>
+            <button class="filter-btn font-semibold py-2 px-5 rounded-full bg-white text-gray-700 border border-gray-200 hover:bg-gray-100" data-segment="C">Boutique & Fashion</button>
+            <button class="filter-btn font-semibold py-2 px-5 rounded-full bg-white text-gray-700 border border-gray-200 hover:bg-gray-100" data-segment="D">Generalist Retailers</button>
+            <button class="filter-btn font-semibold py-2 px-5 rounded-full bg-white text-gray-700 border border-gray-200 hover:bg-gray-100" data-segment="E">Specialized & Exotic</button>
+        </div>
+
+        <!-- Contact Cards Grid -->
+        <div id="contacts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <!-- Contact cards will be injected here by JavaScript -->
+        </div>
+        
+        <!-- No Results Message -->
+        <div id="no-results" class="text-center py-16 hidden">
+            <h3 class="text-2xl font-semibold text-gray-700">No Stores Found</h3>
+            <p class="text-gray-500 mt-2">Please try a different filter.</p>
+        </div>
+
+    </div>
+
+    <footer class="text-center py-6 mt-8 md:mt-12 border-t border-gray-200">
+        <p class="text-sm text-gray-500">Market Research & Directory by Gemini</p>
+    </footer>
+
+    <script>
+        const petStores = [
+            // Segment A: Vet & Retail Hubs
+            { name: "Zia Vet Clinic", segment: "A", phone: "+924235742427, +924235220750", email: "ziavets@gmail.com", address: "DHA Phase-I & Johar Town, Lahore", website: "ziavetclinic.com" },
+            { name: "Round Lake / Pets Mart", segment: "A", phone: "(042) 35 600 400, 0334-1115561", email: "Not Provided", address: "DHA Phase 3, Lahore", website: "petsmart.com.pk" },
+            { name: "Lahore Pets", segment: "A", phone: "+92-345-7276661, +92-335-6725400", email: "info@lahorepets.com", address: "6-A, Jail Road, Lahore", website: "lahorepets.com" },
+            { name: "Pet Collectives", segment: "A", phone: "03002323388", email: "petcollectives@gmail.com", address: "Shop #1 N-Block Phase 1 DHA, Lahore", website: "petcollectives.com" },
+            { name: "Pets Mall (petsmall.pk)", segment: "A", phone: "0301-7475573, 0313-4343476", email: "petsmallpk@gmail.com", address: "34 Q Block, Johar Town, Lahore", website: "petsmall.pk" },
+            { name: "PetXpress", segment: "A", phone: "0305-8883494", email: "Not Provided", address: "DHA Ph 3, UVAS, UET, Lake City", website: "petxpress.pk" },
+            { name: "General Veterinary Hospital", segment: "A", phone: "+92-333-8579990", email: "info@gvhospital.com", address: "Harbanspura Link Road, Lahore Cantt", website: "gvhospital.com" },
+            { name: "Kamil Veterinary Clinic", segment: "A", phone: "+92 337 7771271", email: "info@kamilveterinaryclinic.com", address: "9, Dogar Market, Canal Rd, Lahore", website: "kamilveterinaryclinic.com" },
+            { name: "KM Pets Hospital", segment: "A", phone: "+92 302 6155103", email: "help@kmpetshospital.com", address: "Hussain St, Muslim Town, Lahore", website: "kmpetshospital.com" },
+            { name: "CALLVET Pvt. Ltd.", segment: "A", phone: "+92-302-9203204", email: "info@callvet.pk", address: "Main Chauburji Chowk, Lahore", website: "callvet.pk" },
+            { name: "Safari Vets", segment: "A", phone: "+92-303-2900077", email: "info@safarivets.com.pk", address: "PCHS, Shanghai Road, Lahore", website: "safarivets.com.pk" },
+            { name: "Raza Pets Clinic", segment: "A", phone: "Not Provided", email: "Not Provided", address: "Johar Town, Lahore", website: "razapetsclinic.com" },
+            { name: "Petsworld.pk", segment: "A", phone: "+924235175550, +923334815550", email: "support@petsworld.pk", address: "Outlet in Lahore (check site)", website: "petsworld.pk" },
+
+            // Segment B: Online & Hybrid Retailers
+            { name: "Pet Master", segment: "B", phone: "0304 2112000", email: "Info@petmaster.pk", address: "Online/Warehouse Based", website: "petmaster.pk" },
+            { name: "A-One Pets Store", segment: "B", phone: "03314493767, 0306-4777713", email: "luqman.sahi767@gmail.com", address: "Shop # 52, C Block Model Town, Lahore", website: "aonepets.pk" },
+            { name: "Mini Pets World", segment: "B", phone: "0324-4320490", email: "petsminne@gmail.com", address: "27-C, Bank Sq Market, Model Town", website: "minipetsworld.com" },
+            { name: "Pets Planet", segment: "B", phone: "+03324440916", email: "Not Provided", address: "Online/Warehouse Based", website: "petsplanet.pk" },
+            { name: "AllAboutPets.Pk", segment: "B", phone: "03008822551, 03454755696", email: "Not Provided", address: "Online/Warehouse Based", website: "allaboutpets.pk" },
+            { name: "Reem Pet Store", segment: "B", phone: "0344 4401996", email: "Not Provided", address: "Based in Faisalabad, delivers to Lahore", website: "reempetstore.com" },
+            { name: "Pets Malls (petsmalls.com)", segment: "B", phone: "+92 3334230574", email: "Not Provided", address: "Online/Warehouse Based", website: "petsmalls.com" },
+            { name: "Pets Hub", segment: "B", phone: "0306-0357535", email: "Not Provided", address: "Online Based", website: "petshub.pk" },
+            { name: "Petologist", segment: "B", phone: "(+92)301 8229851", email: "complaints@petologist.pk", address: "Online Based", website: "petologist.pk" },
+            { name: "Petco.pk", segment: "B", phone: "Contact via Website", email: "Not Provided", address: "Online Based", website: "petco.pk" },
+
+            // Segment C: Boutique & Fashion Retailers
+            { name: "The Bow Point", segment: "C", phone: "Contact via Social Media", email: "Not Provided", address: "Online Only", website: "thebowpoint.pk" },
+            { name: "Pets Empire", segment: "C", phone: "Contact via Website", email: "Not Provided", address: "Online Only", website: "petsempire.pk" },
+
+            // Segment D: Generalist Retailers
+            { name: "Al-Fatah", segment: "D", phone: "042-32307777", email: "info@alfatah.pk", address: "Head Office: Gulberg 3, Lahore", website: "alfatah.pk" },
+            
+            // Segment E: Specialized & Exotic
+            { name: "MKZ Pet Store", segment: "E", phone: "+92 327 2584845", email: "Not Provided", address: "Online / By Appointment", website: "mkzpetstore.com" }
+        ];
+
+        const grid = document.getElementById('contacts-grid');
+        const filterContainer = document.getElementById('filter-container');
+        const noResultsDiv = document.getElementById('no-results');
+
+        // --- Icon SVGs ---
+        const phoneIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>`;
+        const emailIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>`;
+        const addressIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>`;
+        const websiteIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path></svg>`;
+
+        // --- Segment Labels ---
+        const segmentLabels = {
+            A: { label: "Vet & Retail Hub", color: "bg-blue-100 text-blue-800" },
+            B: { label: "Online Retailer", color: "bg-green-100 text-green-800" },
+            C: { label: "Boutique & Fashion", color: "bg-purple-100 text-purple-800" },
+            D: { label: "Generalist Retailer", color: "bg-yellow-100 text-yellow-800" },
+            E: { label: "Specialized & Exotic", color: "bg-red-100 text-red-800" }
+        };
+
+        function renderCards(filter = 'all') {
+            grid.innerHTML = '';
+            const filteredStores = filter === 'all' 
+                ? petStores 
+                : petStores.filter(store => store.segment === filter);
+
+            if (filteredStores.length === 0) {
+                noResultsDiv.classList.remove('hidden');
+            } else {
+                noResultsDiv.classList.add('hidden');
+            }
+
+            filteredStores.forEach(store => {
+                const segmentInfo = segmentLabels[store.segment];
+                const card = document.createElement('div');
+                card.className = 'card bg-white rounded-xl shadow-md overflow-hidden border border-gray-200';
+                
+                let websiteLink = store.website;
+                if (websiteLink && !websiteLink.startsWith('http')) {
+                    websiteLink = 'https://' + websiteLink;
+                }
+
+                card.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h2 class="text-xl font-bold text-gray-900 mb-1">${store.name}</h2>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${segmentInfo.color}">${segmentInfo.label}</span>
+                        </div>
+                        <div class="mt-4 space-y-3 text-gray-600">
+                            <div class="flex items-start gap-3">
+                                ${phoneIcon}
+                                <span class="flex-1">${store.phone}</span>
+                            </div>
+                            ${store.email !== 'Not Provided' ? `
+                            <div class="flex items-start gap-3">
+                                ${emailIcon}
+                                <a href="mailto:${store.email}" class="flex-1 hover:text-blue-600 break-all">${store.email}</a>
+                            </div>` : ''}
+                            <div class="flex items-start gap-3">
+                                ${addressIcon}
+                                <span class="flex-1">${store.address}</span>
+                            </div>
+                            ${store.website ? `
+                            <div class="flex items-start gap-3">
+                                ${websiteIcon}
+                                <a href="${websiteLink}" target="_blank" rel="noopener noreferrer" class="flex-1 text-blue-600 hover:text-blue-800 hover:underline break-all">${store.website}</a>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        filterContainer.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                // Update active button style
+                filterContainer.querySelector('.active').classList.remove('active');
+                e.target.classList.add('active');
+                
+                // Render cards based on selected segment
+                const segment = e.target.dataset.segment;
+                renderCards(segment);
+            }
+        });
+
+        // Initial render
+        renderCards();
+    </script>
+
+</body>
+</html>
